@@ -1,138 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Coming Again Soon!</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            overflow: hidden;
-            background-color: black;
-            font-family: Arial, sans-serif;
-            color: white;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        #cat {
-            position: absolute;
-            width: 250px;
-            height: 250px;
-            background: url('cat.jpg') no-repeat center center / cover;
-        }
-        .text-overlay {
-            position: absolute;
-            width: 100%;
-            text-align: center;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            font-size: 2em;
-            font-weight: bold;
-            animation: flash 1s infinite;
-        }
-        @keyframes flash {
-            0% { color: red; }
-            50% { color: yellow; }
-            100% { color: red; }
-        }
-        .footer {
-            width: 100%;
-            position: fixed;
-            bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            padding: 0 20px;
-            box-sizing: border-box;
-        }
-        .footer-left, .footer-right {
-            background: rgba(0, 0, 0, 0.7);
-            padding: 10px;
-            border-radius: 5px;
-            font-size: 1em;
-            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
-        }
-        .heart {
-            color: red;
-        }
-
-
-        .slider {
-            position: fixed;
-            top: 10px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17132d">
+<title>Coming Again Soon ✨</title>
+<style>
+  :root { color-scheme: dark; --cream:#fff8ee; --pink:#ff8fb8; --lilac:#c6a6ff; --gold:#ffd879; }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; min-height:100vh; overflow:hidden; color:var(--cream);
+    font-family: ui-rounded, "Avenir Next", Avenir, system-ui, sans-serif;
+    background:
+      radial-gradient(ellipse at 15% 15%, rgba(255,143,184,.23), transparent 32%),
+      radial-gradient(ellipse at 85% 80%, rgba(132,112,255,.28), transparent 35%),
+      linear-gradient(135deg,#17132d 0%,#29204b 48%,#151b38 100%);
+  }
+  body::before, body::after {
+    content:""; position:fixed; inset:-50%; pointer-events:none; z-index:0;
+    background-image:radial-gradient(2px 2px at 20% 30%,#fff 98%,transparent),radial-gradient(2px 2px at 70% 65%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 45% 80%,#fff 98%,transparent),radial-gradient(2px 2px at 82% 18%,#fff 98%,transparent);
+    background-size:230px 190px; opacity:.55; animation:drift 55s linear infinite;
+  }
+  body::after { background-size:310px 270px; opacity:.25; animation-duration:85s; animation-direction:reverse; }
+  @keyframes drift { to { transform:translate3d(100px,70px,0); } }
+  .glow { position:fixed; width:360px; height:360px; border-radius:50%; filter:blur(80px); opacity:.16; background:#ff82b2; left:50%; top:50%; transform:translate(-50%,-50%); pointer-events:none; }
+  .page { position:relative; z-index:1; min-height:100svh; display:grid; place-items:center; padding:30px 20px 90px; }
+  .announcement { position:relative; z-index:4; width:min(680px,100%); text-align:center; padding:clamp(28px,6vw,58px) clamp(22px,6vw,62px); border:1px solid rgba(255,255,255,.2); border-radius:32px; background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.055)); box-shadow:0 24px 90px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.16); backdrop-filter:blur(16px); }
+  .eyebrow { display:inline-flex; align-items:center; gap:9px; margin-bottom:22px; padding:9px 15px; border:1px solid rgba(255,255,255,.2); border-radius:99px; background:rgba(255,255,255,.08); color:#ffe2ef; font-size:.76rem; font-weight:800; letter-spacing:.17em; text-transform:uppercase; }
+  .eyebrow span { color:var(--gold); animation:twinkle 1.8s ease-in-out infinite; }
+  h1 { margin:0; font-size:clamp(2.6rem,8vw,5.4rem); line-height:.98; letter-spacing:-.065em; font-weight:900; }
+  h1 .script { display:block; margin-top:12px; color:var(--pink); font-family:Georgia,serif; font-style:italic; font-weight:500; letter-spacing:-.055em; }
+  .subtitle { max-width:440px; margin:24px auto 0; color:rgba(255,248,238,.82); font-size:clamp(1rem,2.5vw,1.2rem); line-height:1.65; }
+  .sparkle-line { margin:25px 0 0; color:var(--gold); letter-spacing:.55em; font-size:1.1rem; }
+  #cat { position:fixed; z-index:2; width:clamp(115px,19vw,205px); aspect-ratio:1; background:url('cat.jpg') center/cover no-repeat; border-radius:28%; border:4px solid rgba(255,255,255,.8); box-shadow:0 12px 38px rgba(0,0,0,.4),0 0 30px rgba(255,143,184,.45); will-change:transform,left,top; }
+  #cat::after { content:"✨"; position:absolute; right:-17px; top:-20px; font-size:2rem; filter:drop-shadow(0 3px 6px #0006); animation:twinkle 1.3s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity:.45; transform:scale(.8) rotate(12deg); } }
+  .cat-label { position:fixed; z-index:3; pointer-events:none; padding:7px 11px; border-radius:12px; background:#fff8ee; color:#34234b; font-size:.72rem; font-weight:900; box-shadow:0 4px 16px #0003; transform:rotate(-5deg); }
+  .controls { position:fixed; z-index:5; top:18px; right:18px; display:flex; align-items:center; gap:10px; padding:10px 13px; border:1px solid #ffffff2b; border-radius:16px; background:#17132dcc; backdrop-filter:blur(12px); }
+  .controls label { font-size:.72rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:#f7ddeb; }
+  input[type=range] { width:92px; accent-color:var(--pink); cursor:pointer; }
+  button { border:1px solid #ffffff38; border-radius:10px; background:#ffffff14; color:white; padding:7px 10px; font:inherit; font-size:.78rem; font-weight:700; cursor:pointer; }
+  button:hover { background:#ffffff27; }
+  button:focus-visible,input:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+  .footer { position:fixed; z-index:5; bottom:18px; left:0; right:0; display:flex; justify-content:center; gap:10px; padding:0 15px; color:#e9dff4b8; font-size:.78rem; text-align:center; }
+  .footer strong { color:#ffe0ed; }
+  .footer .dot { color:var(--pink); }
+  @media(max-width:560px) {
+    .page { padding:85px 16px 85px; }
+    .announcement { border-radius:25px; }
+    .controls { top:12px; right:12px; }
+    .controls label { font-size:.62rem; }
+    input[type=range] { width:70px; }
+    .footer { bottom:12px; font-size:.7rem; }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+  }
+</style>
 </head>
 <body>
-    <div class="slider">
-        <p>Control the Max speed</p>
-        <input type="range" min="1" max="40" value="2" class="slider" id="speed">
-      </div>
-    <div id="cat">
-        <div class="text-overlay">Coming again soon</div>
-    </div>
-    <div class="footer">
-        <div class="footer-left">
-            Made with <span class="heart">❤️</span> by husband
-        </div>
-        <div class="footer-right">
-            Updated at December 30, 2026
-        </div>
-    </div>
-
-    <script>
-        let speed = 2;
-        let previousSpeed = 2;
-        const speedDial = document.getElementById('speed')
-        speedDial.addEventListener("input", (event) => {
-                const newSpeed = parseInt(event.target.value);
-                speed = newSpeed;
-            });
-        let cat = document.getElementById('cat');
-        let posX = Math.random() * (window.innerWidth - cat.offsetWidth);
-        let posY = Math.random() * (window.innerHeight - cat.offsetHeight);
-        let speedX = 2;
-        let speedY = 2;
-
-        const generateRandomSpeed = () => (Math.random() -.5)/10;
-
-        const updateSpeed = (previousBaseSpeed, newBaseSpeed, actualSpeed) => {
-            if (actualSpeed < 0) {
-                return (actualSpeed + previousBaseSpeed) - newBaseSpeed;
-            } else {
-                return (actualSpeed - previousBaseSpeed) + newBaseSpeed;
-            }
-        }
-
-        function updatePosition() {
-            if (speed !== previousSpeed){
-                speedX = updateSpeed(previousSpeed, speed, speedX);
-                speedY = updateSpeed(previousSpeed, speed, speedY)
-            }
-            previousSpeed = speed;
-            posX += speedX;
-            posY += speedY;
-
-            if (posX <= 0 || posX + cat.offsetWidth >= window.innerWidth) {
-                speedX = -speedX + generateRandomSpeed();
-            }
-            if (posY <= 0 || posY + cat.offsetHeight >= window.innerHeight) {
-                speedY = -speedY + generateRandomSpeed();
-            }
-
-            cat.style.left = posX + 'px';
-            cat.style.top = posY + 'px';
-
-            requestAnimationFrame(updatePosition);
-        }
-
-        cat.style.left = posX + 'px';
-        cat.style.top = posY + 'px';
-
-        updatePosition();
-    </script>
+<div class="glow" aria-hidden="true"></div>
+<div id="cat" role="img" aria-label="A very important cat bouncing around with excitement"></div>
+<div class="cat-label" id="catLabel" aria-hidden="true">I KNOW SOMETHING 🐾</div>
+<div class="controls">
+  <label for="chaos">Cat chaos</label>
+  <input id="chaos" type="range" min="1" max="12" value="4" aria-label="Cat bounce speed">
+  <button id="pause" type="button" aria-pressed="false">Pause</button>
+</div>
+<main class="page">
+  <section class="announcement" aria-labelledby="headline">
+    <div class="eyebrow"><span>✦</span> breaking mews <span>✦</span></div>
+    <h1 id="headline">The adventure<br>continues<span class="script">Coming again soon.</span></h1>
+    <p class="subtitle">A little more love. A little more chaos. And one very excited cat who clearly can't keep a secret.</p>
+    <div class="sparkle-line" aria-hidden="true">✧ · ✦ · ✧</div>
+  </section>
+</main>
+<footer class="footer"><span>Made with <strong>♥</strong> and a little mischief</span><span class="dot">✦</span><span>December 30, 2026</span></footer>
+<script>
+(() => {
+  const cat = document.getElementById('cat');
+  const label = document.getElementById('catLabel');
+  const speedControl = document.getElementById('chaos');
+  const pauseButton = document.getElementById('pause');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let x = 25, y = 100, vx = 2.2, vy = 1.7, paused = reduceMotion, last = 0;
+  const size = () => cat.getBoundingClientRect().width;
+  function place() {
+    const s = size();
+    x = Math.min(Math.max(0,x),Math.max(0,innerWidth-s));
+    y = Math.min(Math.max(70,y),Math.max(70,innerHeight-s-25));
+    cat.style.left = x + 'px'; cat.style.top = y + 'px';
+    label.style.left = Math.max(8,Math.min(innerWidth-170,x+size()-20)) + 'px';
+    label.style.top = Math.max(8,y-22) + 'px';
+  }
+  function frame(now) {
+    if (!last) last = now;
+    const dt = Math.min((now-last)/16.67,2); last = now;
+    if (!paused) {
+      const s = size(), maxX = Math.max(0,innerWidth-s), maxY = Math.max(70,innerHeight-s-25);
+      const factor = Number(speedControl.value)/4;
+      x += vx*factor*dt; y += vy*factor*dt;
+      if (x <= 0 || x >= maxX) { x = Math.max(0,Math.min(maxX,x)); vx *= -1; }
+      if (y <= 70 || y >= maxY) { y = Math.max(70,Math.min(maxY,y)); vy *= -1; }
+      place();
+    }
+    requestAnimationFrame(frame);
+  }
+  pauseButton.addEventListener('click',() => {
+    paused = !paused; pauseButton.textContent = paused ? 'Resume' : 'Pause';
+    pauseButton.setAttribute('aria-pressed',String(paused));
+  });
+  window.addEventListener('resize',place);
+  place();
+  if (reduceMotion) { pauseButton.textContent = 'Resume'; pauseButton.setAttribute('aria-pressed','true'); }
+  else { requestAnimationFrame(frame); }
+})();
+</script>
 </body>
 </html>
